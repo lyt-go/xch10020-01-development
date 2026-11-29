@@ -31,17 +31,26 @@ class Store:
         return sqlite3.connect(self.path, timeout=10)
 
     @contextmanager
-    def edit(self, module):
+    def edit(self, module, records=None):
         with closing(self.connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
-            records = self.read(db, module)
+            # 同一连接上一个事务尚未提交时，重新 SELECT 读不到未提交数据，
+            # 允许调用方直接传入已加载的记录列表，避免基于旧快照写入而丢失更新。
+            if records is None:
+                records = self.read(db, module)
             token = self.active.set((db, module, records))
             try:
                 yield
-                db.execute(
+                cursor = db.execute(
                     "UPDATE modules SET records=? WHERE name=?",
                     (json.dumps(records, ensure_ascii=False), module),
                 )
+                # 旧版数据库可能还没有新模块的行，UPDATE 命中 0 行时补插，避免写入丢失。
+                if cursor.rowcount == 0:
+                    db.execute(
+                        "INSERT INTO modules VALUES (?,?)",
+                        (module, json.dumps(records, ensure_ascii=False)),
+                    )
             finally:
                 self.active.reset(token)
 

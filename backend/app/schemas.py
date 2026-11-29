@@ -29,3 +29,5 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+    # 带表单的动作（如分层确认单的“修改草稿”）通过 values 收集字段。
+    values: dict[str, Any] | None = None

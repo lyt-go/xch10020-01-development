@@ -9,8 +9,8 @@ class StratumLayerService(BaseModuleService):
     ENTITY = "地层记录"
     OPERATION_TERM = "确认分层"
     ACTION_HOLD = None
-    LIST_FIELDS = ["所属钻孔", "层序编号", "层底深度", "岩土名称", "颜色描述", "包含物", "记录人", "备注说明"]
-    REQUIRED_FIELDS = ["所属钻孔", "层序编号", "层底深度"]
+    LIST_FIELDS = ["所属项目", "所属钻孔", "层序编号", "层底深度", "岩土名称", "颜色描述", "包含物", "记录人", "备注说明"]
+    REQUIRED_FIELDS = ["所属项目", "所属钻孔", "层序编号", "层底深度"]
     STATUS_ORDER = ["待划分", "已划分", "已复核", "有争议"]
     ACTION_RULES = {"确认分层": "已划分", "提交复核": "已复核", "标记争议": "有争议"}
     NEGATIVE_ACTIONS = []

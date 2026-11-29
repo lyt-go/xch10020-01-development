@@ -6,6 +6,8 @@ from app.services.project_register import ProjectRegisterService
 from app.services.borehole_record import BoreholeRecordService
 from app.services.stratum_layer import StratumLayerService
 from app.services.soil_sample import SoilSampleService
+from app.services.layer_confirmation import LayerConfirmationService
+from app.services.final_hole_application import FinalHoleApplicationService
 from app.services.lab_test import LabTestService
 from app.services.in_situ_test import InSituTestService
 from app.services.rock_sample import RockSampleService
@@ -26,6 +28,8 @@ SERVICES: dict[str, BaseModuleService] = {
     "borehole_record": BoreholeRecordService(),
     "stratum_layer": StratumLayerService(),
     "soil_sample": SoilSampleService(),
+    "layer_confirmation": LayerConfirmationService(),
+    "final_hole_application": FinalHoleApplicationService(),
     "lab_test": LabTestService(),
     "in_situ_test": InSituTestService(),
     "rock_sample": RockSampleService(),
